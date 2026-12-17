@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "INVALID_VIDEO",
+    "message": "The uploaded video format is not supported."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creatorlens.local/schemas/analysis.schema.json",
+  "title": "CreatorLensAnalysis",
+  "description": "Shared output contract for AI Service POST /v1/analyze and Backend GET /api/v1/videos/{video_id}/analysis. Cross-field checks (end_seconds > start_seconds, end_seconds <= source_duration_seconds, no overlaps) are enforced in Pydantic validators.",
+  "type": "object",
+  "required": [
+    "video_id",
+    "source_duration_seconds",
+    "transcript",
+    "hook",
+    "highlights",
+    "suggestions"
+  ],
+  "properties": {
+    "video_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_duration_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "transcript": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start_seconds", "end_seconds", "text"],
+        "properties": {
+          "start_seconds": { "type": "number", "minimum": 0 },
+          "end_seconds": { "type": "number", "exclusiveMinimum": 0 },
+          "text": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "hook": {
+      "type": "object",
+      "required": ["score", "feedback"],
+      "properties": {
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "feedback": { "type": "string", "minLength": 1 },
+        "window_seconds": { "type": "number", "minimum": 5, "maximum": 30 },
+        "breakdown": {
+          "type": "object",
+          "required": ["clarity", "curiosity", "relevance", "pacing", "payoff"],
+          "properties": {
+            "clarity": { "type": "number", "minimum": 0, "maximum": 100 },
+            "curiosity": { "type": "number", "minimum": 0, "maximum": 100 },
+            "relevance": { "type": "number", "minimum": 0, "maximum": 100 },
+            "pacing": { "type": "number", "minimum": 0, "maximum": 100 },
+            "payoff": { "type": "number", "minimum": 0, "maximum": 100 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["highlight_id", "start_seconds", "end_seconds", "reason", "score"],
+        "properties": {
+          "highlight_id": { "type": "string", "minLength": 1 },
+          "start_seconds": { "type": "number", "minimum": 0 },
+          "end_seconds": { "type": "number", "exclusiveMinimum": 0 },
+          "reason": { "type": "string", "minLength": 1 },
+          "category": {
+            "type": "string",
+            "enum": ["funny", "emotional", "informative", "engaging", "other"]
+          },
+          "score": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "text"],
+        "properties": {
+          "type": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "analysis_method": {
+      "type": "string",
+      "enum": ["llm", "heuristic"]
+    }
+  },
+  "additionalProperties": true
+}

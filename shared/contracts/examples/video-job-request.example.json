@@ -1,0 +1,33 @@
+{
+  "job_id": "job_1",
+  "video_id": "vid_123",
+  "source_path": "storage/videos/vid_123/original.mp4",
+  "source_duration_seconds": 1800.0,
+  "options": {
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "reframe_mode": "center_crop",
+    "burn_subtitles": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "clips": [
+    {
+      "short_id": "short_1",
+      "start_seconds": 130.0,
+      "end_seconds": 155.0,
+      "subtitle_segments": [
+        {
+          "start_seconds": 130.4,
+          "end_seconds": 133.0,
+          "text": "Here is the key idea that doubled retention on our tutorial videos."
+        },
+        {
+          "start_seconds": 133.0,
+          "end_seconds": 138.5,
+          "text": "Cut the greeting and start directly with the problem your viewer clicked for."
+        }
+      ]
+    }
+  ]
+}

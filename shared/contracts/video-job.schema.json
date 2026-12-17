@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creatorlens.local/schemas/video-job.schema.json",
+  "title": "CreatorLensVideoJob",
+  "description": "Shared request and result contract between Backend (Sanjog) and Video Worker (Mahesh).",
+  "oneOf": [
+    { "$ref": "#/$defs/VideoJobRequest" },
+    { "$ref": "#/$defs/VideoJobResult" }
+  ],
+  "$defs": {
+    "SubtitleSegment": {
+      "type": "object",
+      "required": ["start_seconds", "end_seconds", "text"],
+      "properties": {
+        "start_seconds": { "type": "number", "minimum": 0 },
+        "end_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "text": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "ClipRequest": {
+      "type": "object",
+      "required": ["short_id", "start_seconds", "end_seconds", "subtitle_segments"],
+      "properties": {
+        "short_id": { "type": "string", "minLength": 1 },
+        "start_seconds": { "type": "number", "minimum": 0 },
+        "end_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "subtitle_segments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SubtitleSegment" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "VideoJobOptions": {
+      "type": "object",
+      "required": [
+        "aspect_ratio",
+        "resolution",
+        "reframe_mode",
+        "burn_subtitles",
+        "video_codec",
+        "audio_codec"
+      ],
+      "properties": {
+        "aspect_ratio": { "type": "string", "enum": ["9:16"] },
+        "resolution": { "type": "string", "enum": ["1080x1920"] },
+        "reframe_mode": { "type": "string", "enum": ["center_crop", "fit_pad"] },
+        "burn_subtitles": { "type": "boolean" },
+        "video_codec": { "type": "string", "enum": ["h264"] },
+        "audio_codec": { "type": "string", "enum": ["aac"] }
+      },
+      "additionalProperties": true
+    },
+    "VideoJobRequest": {
+      "type": "object",
+      "required": [
+        "job_id",
+        "video_id",
+        "source_path",
+        "source_duration_seconds",
+        "options",
+        "clips"
+      ],
+      "properties": {
+        "job_id": { "type": "string", "minLength": 1 },
+        "video_id": { "type": "string", "minLength": 1 },
+        "source_path": { "type": "string", "minLength": 1 },
+        "source_duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "options": { "$ref": "#/$defs/VideoJobOptions" },
+        "clips": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ClipRequest" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ErrorObject": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "ClipResult": {
+      "type": "object",
+      "required": ["short_id", "status", "error"],
+      "properties": {
+        "short_id": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["completed", "failed"] },
+        "output_path": { "type": ["string", "null"] },
+        "duration_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "width": { "type": ["integer", "null"], "minimum": 1 },
+        "height": { "type": ["integer", "null"], "minimum": 1 },
+        "aspect_ratio": { "type": ["string", "null"] },
+        "error": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/ErrorObject" }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "VideoJobResult": {
+      "type": "object",
+      "required": ["job_id", "video_id", "status", "clips"],
+      "properties": {
+        "job_id": { "type": "string", "minLength": 1 },
+        "video_id": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["completed", "partial", "failed"] },
+        "clips": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ClipResult" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

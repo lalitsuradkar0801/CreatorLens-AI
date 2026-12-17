@@ -1,0 +1,59 @@
+{
+  "video_id": "vid_123",
+  "source_duration_seconds": 1800.0,
+  "transcript": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 4.2,
+      "text": "What if I told you most creators lose half their viewers in the first ten seconds?"
+    },
+    {
+      "start_seconds": 4.2,
+      "end_seconds": 9.8,
+      "text": "Today I will show you three simple editing habits that can make your intros much clearer."
+    },
+    {
+      "start_seconds": 130.4,
+      "end_seconds": 133.0,
+      "text": "Here is the key idea that doubled retention on our tutorial videos."
+    },
+    {
+      "start_seconds": 133.0,
+      "end_seconds": 138.5,
+      "text": "Cut the greeting and start directly with the problem your viewer clicked for."
+    }
+  ],
+  "hook": {
+    "score": 75,
+    "feedback": "Estimated opening analysis: the question creates strong curiosity, though pacing can be tightened by starting directly with the promise.",
+    "window_seconds": 30,
+    "breakdown": {
+      "clarity": 70,
+      "curiosity": 82,
+      "relevance": 74,
+      "pacing": 68,
+      "payoff": 78
+    }
+  },
+  "highlights": [
+    {
+      "highlight_id": "h1",
+      "start_seconds": 130.0,
+      "end_seconds": 155.0,
+      "reason": "Clear step-by-step retention tip with concrete example",
+      "category": "informative",
+      "score": 0.92
+    }
+  ],
+  "suggestions": [
+    {
+      "type": "hook",
+      "text": "State the main promise within the first 5 seconds; this may help reduce early drop-off."
+    },
+    {
+      "type": "pacing",
+      "text": "Trim filler pauses in the opening segment to improve estimated pacing."
+    }
+  ],
+  "analysis_method": "llm"
+}
